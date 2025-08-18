@@ -12,19 +12,21 @@ export default function useMutation(method, resource, tagsToInvalidate) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const mutate = async (body) => {
+  const mutate = async (body, options = {}) => {
     setLoading(true);
     setError(null);
     try {
-      const result = await request(resource, {
+      const result = await request(options.resource || resource, {
         method,
-        body: JSON.stringify(body),
+        body: body ? JSON.stringify(body) : undefined, // DELETE may not need body
       });
       setData(result);
       invalidateTags(tagsToInvalidate);
+      if (options.onSuccess) options.onSuccess(result);
     } catch (e) {
       console.error(e);
       setError(e.message);
+      if (options.onError) options.onError(e);
     } finally {
       setLoading(false);
     }

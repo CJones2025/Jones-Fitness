@@ -23,7 +23,12 @@ export default function Register() {
   return (
     <>
       <h1>Register for an account</h1>
-      <form action={tryRegister}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          tryRegister(new FormData(e.target));
+        }}
+      >
         <label>
           Username
           <input type="text" name="username" required />

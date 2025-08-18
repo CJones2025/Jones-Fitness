@@ -23,7 +23,12 @@ export default function Login() {
   return (
     <>
       <h1>Log in to your account</h1>
-      <form action={tryLogin}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          tryLogin(new FormData(e.target));
+        }}
+      >
         <label>
           Username
           <input type="text" name="username" required />
